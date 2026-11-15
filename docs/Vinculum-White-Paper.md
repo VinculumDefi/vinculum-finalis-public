@@ -1,6 +1,6 @@
 # Vinculum Protocol: A Mechanical Multi-Community Commitment System
 
-**Public Release Candidate (Draft 3 Base-only review) | November 8, 2026**
+**Released edition | November 8, 2026**
 
 *Aligned with Vinculum Finalis Master Specification Revision 21 (November 1, 2026), with the Revision 22 VF-TOK-008 text alignment described in Section 4. Companion to the Vinculum Protocol User's Manual. This edition describes the protocol as offered on Base.*
 
@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Vinculum Finalis is a time-commitment protocol that lets holders of many different tokens keep their original assets on Base while taking part in a shared mechanical system. A user locks an approved token for a fixed duration, pays a uniform 5% lock fee in that same token to a fixed Dev Fund address, and receives protocol tokens minted up front. When the lock matures, reclaiming the remaining 95% of principal requires nothing but the passage of time on Base. Locked principal is never lent out, and staking carries zero protocol fee, so the 5% lock fee is the single, open place where the protocol collects revenue. This white paper explains the design in plain language for ordinary token holders. Exact tables, rounding rules, contract addresses, and step-by-step instructions live in the companion Vinculum User's Manual.
+Vinculum Finalis is a time-commitment protocol that lets holders of many different tokens keep their original assets on Base while taking part in a shared mechanical system. A user locks an approved token for a fixed duration, pays a uniform 5% lock fee in that same token to a fixed Dev Fund address, and receives protocol tokens minted up front. When the lock matures, the remaining 95% of principal is released and becomes available to claim; claiming it requires nothing but the passage of time on Base. Locked principal is never lent out, and staking carries zero protocol fee, so the 5% lock fee is the single, open place where the protocol collects revenue. This white paper explains the design in plain language for ordinary token holders. Exact tables, rounding rules, contract addresses, and step-by-step instructions live in the companion Vinculum User's Manual.
 
 ## 1. Purpose and Core Idea
 
@@ -30,7 +30,7 @@ A Commitment Vault Lock is the core user action. A user selects an approved toke
 
 **Up-front issuance and unconditional principal release.** Protocol token issuance is calculated on the full Verified Gross USD Value before the 5% lock fee is subtracted, using the posted reference price shown on the offer screen before the user signs. The offer is take-it-or-leave-it: the user sees the exact posted price and when it was posted, then accepts or walks away. Once the lock is verified on-chain, the selected protocol token, VCLM at launch or CHONX after it unlocks, is minted up front to the user's bound recipient address.
 
-When the lock matures, reclaiming the 95% principal requires nothing but time passing on Base. Release never depends on an administrator, a price update, a relayer, or even on protocol token issuance succeeding. If issuance fails for any reason, the locked principal still becomes reclaimable at the unlock time. For ordinary ERC-20 and native locks, maturity sends the recorded 95% principal quantity back to the release wallet. If a rebasing ERC-20's vault balance falls below total owed principal, each open lock of that token receives a pro-rata share (`principal * balance / owedPrincipal`) so no lock is paid from another lock's principal; any positive rebase surplus stays in the vault. Its dollar value at that time depends on the market for that token.
+When the lock matures, the 95% principal is released and becomes available to claim; claiming it requires nothing but time passing on Base. Release never depends on an administrator, a price update, a relayer, or even on protocol token issuance succeeding. If issuance fails for any reason, the locked principal is still released and becomes available to claim at the unlock time. For ordinary ERC-20 and native locks, the recorded 95% principal quantity is released and becomes available to claim to the release wallet, and the user then claims it. If a rebasing ERC-20's vault balance falls below total owed principal, each open lock of that token receives a pro-rata share (`principal * balance / owedPrincipal`) so no lock is paid from another lock's principal; any positive rebase surplus stays in the vault. Its dollar value at that time depends on the market for that token.
 
 ## 3. Where the Protocol Makes Its Money, and Why Locked Tokens Sit Untouched
 
@@ -79,7 +79,7 @@ Reward-Accounting Credits are pure on-chain accounting numbers. They are never a
 
 The $0.10 reward constant and the starting lock schedules of 10 VCLM and 100 CHONX per $1.00 are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market. The protocol was permanently bound to fixed internal accounting numbers on purpose, so the rules treat every participant identically and nobody, including the team, can ever change them later.
 
-Because the constants are fixed while outcomes vary, the upfront lock fee per minted VCLM varies widely by asset class, duration, and 30-day period. At the starting rate, a $100 lock of an S3 token pays a $5 lock fee and mints 1,000 VCLM for 7 days, up to 8,000 VCLM for 10 years, or 12,000 VCLM for a 10-year lock of USDC on Base. In every case the user also time-locks the 95% principal for the chosen term.
+Because the constants are fixed while outcomes vary, the upfront lock fee per minted VCLM varies widely by minting ratio, duration, and 30-day period. At the starting rate, a $100 lock of any other accepted token pays a $5 lock fee and mints 1,000 VCLM for 7 days, up to 8,000 VCLM for 10 years, or 12,000 VCLM for a 10-year lock of USDC on Base. In every case the user also time-locks the 95% principal for the chosen term.
 
 If external liquidity pools or markets ever form, that creates genuinely interesting two-way dynamics:
 
@@ -115,6 +115,6 @@ Nobody needs to take a summary on faith, and nobody should lock meaningful value
 
 1. **Read the User's Manual with your own AI.** The User's Manual carries every table, formula, worked example, and contract address, plus two ready-to-paste prompts: one that asks your AI to examine the protocol skeptically, and one that sets your AI up as a personal helper for checking addresses and computing issuance.
 2. **Verify immutability on-chain.** Ask your AI, or check directly with a block explorer or RPC, to read `deployer()` and `configurationFinalized()` on the Base Verifier. On the finalized Base deployment, `deployer()` reads as the zero address and `configurationFinalized()` reads as `true`.
-3. **Run a $0.01 One-Hour Handshake.** Test the live contracts for a penny. Watch the 5% lock fee route to the fixed Dev Fund address, receive VCLM up front, and reclaim 95% of your test token after 60 minutes before deciding whether to commit more.
+3. **Run a $0.01 One-Hour Handshake.** Test the live contracts for a penny. Watch the 5% lock fee route to the fixed Dev Fund address, receive VCLM up front, and claim 95% of your test token after it is released at 60 minutes before deciding whether to commit more.
 
 Vinculum Finalis is a set of fixed mechanical contracts and counted milestones. Read the Manual, check the chain, and try the Handshake. Then decide for yourself.

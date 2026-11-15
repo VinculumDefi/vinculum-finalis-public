@@ -2,7 +2,7 @@
 
 ## AI-Ready Companion Edition
 
-**Public Release Candidate (Draft 3 Base-only review) | November 8, 2026**
+**Released edition | November 8, 2026**
 
 *Aligned with Vinculum Finalis Master Specification Revision 21 (November 1, 2026). Companion to the Vinculum Protocol White Paper. This edition describes the protocol as offered on Base.*
 
@@ -67,10 +67,10 @@ Copy and paste this into your AI along with this manual and the verified contrac
 
 Paste this to set your AI up as a personal Vinculum helper. Many AI tools let you save it as a custom instruction, project, or skill.
 
-> You are my Vinculum Protocol helper. Use the attached Vinculum Protocol User's Manual, Public Release Candidate (Draft 3 Base-only review), aligned with Master Specification Revision 21, as your reference. Follow these rules:
+> You are my Vinculum Protocol helper. Use the attached Vinculum Protocol User's Manual, Released edition, November 8, 2026, aligned with Master Specification Revision 21, as your reference. Follow these rules:
 >
 > 1. **Check addresses before I sign.** Whenever I paste a wallet confirmation screen or a contract address, compare it character by character with the Verified Live Contract Directory in Section 10 of the manual. Also confirm the chain ID is Base 8453. If anything does not match, tell me to reject the transaction.
-> 2. **Compute issuance exactly.** For a lock, use: Output = Verified Gross USD Value x current emission rate x asset multiplier x duration multiplier. Use the full gross USD value before the 5% lock fee. Apply the factors in that order and round down. Get the emission rate from the decay table in Section 9.2 using the number of complete 30-day periods since the Base launch time in Section 9.12. Get the asset class from Section 9.4 and the duration multiplier from Section 9.3.
+> 2. **Compute issuance exactly.** For a lock, use: Output = Verified Gross USD Value x current emission rate x minting ratio x duration multiplier. Use the full gross USD value before the 5% lock fee. Apply the factors in that order and round down. Get the emission rate from the decay table in Section 9.2 using the number of complete 30-day periods since the Base launch time in Section 9.12. Get the minting ratio from Section 9.4 and the duration multiplier from Section 9.3.
 > 3. **Compute the fee and principal exactly.** Fee units = floor(gross units x 500 / 10,000). Principal units = gross units minus fee units.
 > 4. **Explain stake weight and epochs.** Weight = staked amount x token multiplier x staking duration multiplier (Section 9.8). Tell me which 10-day epochs my stake qualifies for using the N and N+1 rule in Section 9.9, and when each one becomes claimable.
 > 5. **Walk me through steps one at a time.** For a Handshake, lock, release, stake, extension, claim, or forge, use the step lists in Sections 5 to 8. Wait for me to confirm each step before giving the next one.
@@ -113,14 +113,14 @@ The protocol uses a few internal accounting constants:
 
 These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market. The protocol was permanently bound to fixed internal accounting numbers on purpose, so that the rules treat every participant identically and nobody, including the team, can ever change them later.
 
-Because the constants are fixed while outcomes vary by asset class, duration, and 30-day period, the lock fee paid per minted VCLM varies widely. At the starting rate, a $100 lock pays a $5 lock fee in every case below:
+Because the constants are fixed while outcomes vary by minting ratio, duration, and 30-day period, the lock fee paid per minted VCLM varies widely. At the starting rate, a $100 lock pays a $5 lock fee in every case below:
 
 | $100 lock at the starting rate | VCLM minted | Upfront lock fee per minted VCLM |
 |---|---|---|
-| S3 token, 7 days | 1,000 | $0.005 |
-| S3 token, 1 year | 2,500 | $0.002 |
-| S3 token, 10 years | 8,000 | $0.000625 |
-| S1 USDC on Base, 10 years | 12,000 | about $0.000417 |
+| Every other accepted token, 7 days | 1,000 | $0.005 |
+| Every other accepted token, 1 year | 2,500 | $0.002 |
+| Every other accepted token, 10 years | 8,000 | $0.000625 |
+| USDC on Base, 10 years | 12,000 | about $0.000417 |
 
 In every row, the user also time-locks the 95% principal for the chosen term, so the upfront lock fee per minted VCLM is never the whole commitment.
 
@@ -184,9 +184,9 @@ The Trust-Building Handshake is the smallest real lock. It lets you see the comp
 6. **Create the lock.** Confirm the lock in your wallet. In that same transaction, 5% of your tokens goes to the Base Dev Fund and the other 95% is held in the lock contract with a maturity time exactly 1 hour later.
 7. **Record the fee credit and mint.** The lock transaction itself moves the fee and the principal together in one step. Issuance is a separate step: the app then asks for one or two more confirmations to record the lock's fee credit with the Verifier and to verify the lock and mint your VCLM. VCLM arrives in your recipient wallet right after verification. It does not wait for the hour to pass.
 8. **Wait 1 hour.** The release button stays unavailable until the maturity time.
-9. **Release.** After the hour, sign the release from the release wallet you set when you created the lock. The 95% principal comes back to that wallet. Release does not depend on prices, on the Verifier, or on any person.
+9. **Release.** After the hour, the 95% principal is released and becomes available to claim (minus the 5% lock fee already paid). Sign the release from the release wallet you set when you created the lock to claim it. Release does not depend on prices, on the Verifier, or on any person.
 
-**A worked example on Base:** a Handshake of 0.015 USDC, which is 15,000 units at 6 decimals, posted at $1.00, has a Verified Gross USD Value of $0.015. Base USDC is class S1, so the output is $0.015 x 10 x 1.5 x 1.0 = 0.225 VCLM. The fee is 0.00075 USDC and the principal released after the hour is 0.01425 USDC.
+**A worked example on Base:** a Handshake of 0.015 USDC, which is 15,000 units at 6 decimals, posted at $1.00, has a Verified Gross USD Value of $0.015. Base USDC has a minting ratio of 1.5 to 1, so the output is $0.015 x 10 x 1.5 x 1.0 = 0.225 VCLM. The fee is 0.00075 USDC and the principal released after the hour is 0.01425 USDC.
 
 ## 6. Step-by-Step: Standard Lock and Release
 
@@ -211,7 +211,7 @@ A standard lock follows the same steps as the Handshake, with any of the 15 long
 
 1. At or after the maturity time, open the lock in the app from the release wallet you set at lock time.
 2. Sign the release transaction to the Commitment Vault Lock contract.
-3. The 95% principal comes back to the release wallet. Each lock can be released one time.
+3. The 95% principal is released and becomes available to claim (minus the 5% lock fee already paid), and you claim it to the release wallet. Each lock can be released one time.
 
 ## 7. Step-by-Step: Treasury Reward Stake
 
@@ -247,7 +247,7 @@ VCLM, CHONX, and SYNTH are the three stakeable tokens, and CHONX and SYNTH becom
 **Withdraw:**
 
 1. At or after the scheduled end of your stake, including any queued term that has begun, withdraw from the Stake page.
-2. Your full staked amount comes back to your wallet.
+2. Your full staked amount is released and becomes available to claim, and you then claim it to your wallet.
 
 ## 8. Step-by-Step: Voluntary SYNTH Forge
 
@@ -338,23 +338,23 @@ Values are shown truncated to six decimals. The floor is reached at period 137, 
 
 Exclusively these 16 durations are accepted. No in-between duration or blended multiplier exists (VF-COM-001, VF-COM-002). The 1-hour duration is accepted solely as a Handshake worth $0.01 to $0.02.
 
-### 9.4 Asset Classes and Class Multipliers
+### 9.4 Minting Ratios
 
-Asset class affects lock issuance alone. It never affects stake weight (VF-REG-007). Classes reflect practical simplicity under fixed rules and are never a judgment on any token or community.
+Minting ratio affects lock issuance alone. It never affects stake weight (VF-REG-007). Minting ratios reflect practical simplicity under fixed rules and are never a judgment on any token or community.
 
-| Class | Multiplier |
+| Token | Minting ratio |
 |---|---|
-| S1 | 1.5x |
-| S2 | 1.3x |
-| S3 | 1.0x |
+| USDC on Base | 1.5 to 1 |
+| ETH on Base | 1.3 to 1 |
+| Every other accepted token | 1 to 1 |
 
 **Base (chain 8453): 2,893 approved registry entries, Registry Revision E.**
 
-| Class | Entries |
+| Minting ratio | Entries |
 |---|---|
-| S1 | Base USDC issued by Circle, registry row 454, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
-| S2 | Native ETH on Base, registry row 2 |
-| S3 | All other 2,891 entries, including the bridged USDT at row 1086 and WETH |
+| 1.5 to 1 | Base USDC issued by Circle, registry row 454, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+| 1.3 to 1 | Native ETH on Base, registry row 2 |
+| 1 to 1 | All other 2,891 entries, including the bridged USDT at row 1086 and WETH |
 
 - Registry entries were admitted through automated lock and release compatibility testing, not market-cap screening. Explicit team registry overrides, such as TigerOG on Base, are disclosed in the specification.
 - The Base registry was fixed at deployment and cannot be added to, removed from, or reclassified (VF-REG-010).
@@ -363,15 +363,15 @@ Asset class affects lock issuance alone. It never affects stake weight (VF-REG-0
 
 ### 9.5 Issuance Formula, Calculation Order, and Rounding
 
-**Output = Verified Gross USD Value x current emission rate x asset multiplier x duration multiplier**
+**Output = Verified Gross USD Value x current emission rate x minting ratio x duration multiplier**
 
 - **Gross basis.** Issuance is calculated on 100% of the Verified Gross USD Value, before the 5% lock fee is taken out (VF-COM-017). The fee is paid separately and does not reduce the issuance basis.
 - **Valuation.** Verified Gross USD Value = floor(gross token units x posted price / 10^(token decimals + 12)), where the posted price is USD per whole token with 30 decimals. This gives USD with 18 decimals, rounded down once (VF-ORC-016).
-- **Order.** Gross USD value, then emission rate, then asset multiplier, then duration multiplier, then the output token's smallest units (VF-COM-018).
+- **Order.** Gross USD value, then emission rate, then minting ratio, then duration multiplier, then the output token's smallest units (VF-COM-018).
 - **Rounding.** Every integer division rounds down. No factor may be reordered or rounded to the nearest unit (VF-COM-019).
 - **Price kept per lock.** The posted price in effect when your lock is created stays with that lock. A delay in verification never reprices it (VF-ORC-009, VF-ORC-010).
 
-**Worked example 1, an S3 token for one year at period 0:**
+**Worked example 1, any other accepted token for one year at period 0:**
 $100.00 gross value x 10 VCLM per $1.00 x 1.0 x 2.5 = 2,500 VCLM.
 
 **Worked example 2, a Base USDC Handshake:**
@@ -604,8 +604,8 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 | Item | Value |
 |---|---|
 | Document | Vinculum Protocol User's Manual, AI-Ready Companion Edition |
-| Edition | Public Release Candidate (Draft 3 Base-only review), November 8, 2026 |
+| Edition | Released edition, November 8, 2026 |
 | Governing specification | Vinculum Finalis Master Specification Revision 21, November 1, 2026 (Revision 22 aligns the VF-TOK-008 text with the live CHONX rate clock described in Section 13) |
 | Specification SHA-256 | `c0cab7e43f3f59b5a8f8e61813842dd1e9c653a0b9b91315ec5dd1c9970a9f53` |
-| Companion document | Vinculum Protocol White Paper, Public Release Candidate (Draft 3 Base-only review), November 8, 2026 |
+| Companion document | Vinculum Protocol White Paper, Released edition, November 8, 2026 |
 | Address sources | The Base deployment record and the bytecode match record, checked against live chain reads on November 6, 2026 |
