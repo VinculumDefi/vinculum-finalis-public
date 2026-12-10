@@ -2,7 +2,7 @@
 
 **Released edition | November 8, 2026**
 
-*Aligned with Vinculum Finalis Master Specification Revision 21 (November 1, 2026), with the Revision 22 VF-TOK-008 text alignment described in Section 4. Companion to the Vinculum Protocol User's Manual. This edition describes the protocol as offered on Base.*
+*Aligned with the Vinculum Finalis Master Specification. Companion to the Vinculum Protocol User's Manual. This edition describes the protocol as offered on Base.*
 
 **Author:** Vinculum team
 
@@ -59,7 +59,7 @@ We state the other side plainly as well: the Dev Fund receives the fee when a lo
 
 **Voluntary SYNTH forging.** Forging SYNTH is 100% voluntary. A holder who chooses to forge permanently burns 1,000 VCLM and 10,000 CHONX for each SYNTH. Burns cannot be reversed and never restore lifetime issuance caps. The Forge function `forge(uint256 count)` accepts whole numbers of SYNTH (1, 2, 3, and so on; no fractional SYNTH forging). Keeping VCLM and CHONX forever, and never forging at all, is fully supported.
 
-**The CHONX rate clock on the live contracts.** On Base, the deployed Verifier measures the 30-day step-down schedule for both VCLM and CHONX from the Base protocol launch, while CHONX itself stays locked until 10,000,000 lifetime VCLM have been minted on Base. The written text of VF-TOK-008 is updated in Master Specification Revision 22 to match this live behavior. Two things follow. If several 30-day periods pass before 10,000,000 VCLM are minted, CHONX opens at that period's stepped-down rate rather than 100 CHONX per $1.00, so each dollar mints fewer than 100 CHONX. If the community reaches 10,000,000 VCLM sooner, CHONX opens at a starting rate closer to 100 per $1.00. In plain math, if CHONX unlocks in a later 30-day period at a stepped-down per-dollar rate, reaching 100,000,000 lifetime CHONX to open the SYNTH Forge requires proportionally more cumulative USD lock volume.
+**The CHONX rate clock on the live contracts.** On Base, the deployed Verifier measures the 30-day step-down schedule for both VCLM and CHONX from the Base protocol launch, while CHONX itself stays locked until 10,000,000 lifetime VCLM have been minted on Base. The written text of VF-TOK-008 is updated in the current Master Specification to match this live behavior. Two things follow. If several 30-day periods pass before 10,000,000 VCLM are minted, CHONX opens at that period's stepped-down rate rather than 100 CHONX per $1.00, so each dollar mints fewer than 100 CHONX. If the community reaches 10,000,000 VCLM sooner, CHONX opens at a starting rate closer to 100 per $1.00. In plain math, if CHONX unlocks in a later 30-day period at a stepped-down per-dollar rate, reaching 100,000,000 lifetime CHONX to open the SYNTH Forge requires proportionally more cumulative USD lock volume.
 
 Protocol tokens can never be locked in a Commitment Vault Lock. Caps, supplies, and unlock counters are counted on Base.
 
@@ -118,3 +118,9 @@ Nobody needs to take a summary on faith, and nobody should lock meaningful value
 3. **Run a $0.01 One-Hour Handshake.** Test the live contracts for a penny. Watch the 5% lock fee route to the fixed Dev Fund address, receive VCLM up front, and claim 95% of your test token after it is released at 60 minutes before deciding whether to commit more.
 
 Vinculum Finalis is a set of fixed mechanical contracts and counted milestones. Read the Manual, check the chain, and try the Handshake. Then decide for yourself.
+
+## Revision Log
+
+| Date | Change |
+|---|---|
+| December 9, 2026 | Spec references now use the stable document name, with no revision number. The header and Section 4 now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |

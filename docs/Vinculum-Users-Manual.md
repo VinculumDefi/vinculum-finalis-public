@@ -4,7 +4,7 @@
 
 **Released edition | November 8, 2026**
 
-*Aligned with Vinculum Finalis Master Specification Revision 21 (November 1, 2026). Companion to the Vinculum Protocol White Paper. This edition describes the protocol as offered on Base.*
+*Aligned with the Vinculum Finalis Master Specification. Companion to the Vinculum Protocol White Paper. This edition describes the protocol as offered on Base.*
 
 **Author:** Vinculum team
 
@@ -19,7 +19,7 @@ This manual is written for two readers at once:
 1. **You**, a token holder who wants to understand exactly what happens to your tokens before you sign anything.
 2. **Your own AI assistant**, such as ChatGPT, Grok, Claude, or Cursor, which you can hand this file to so it can check our claims, recompute any transaction, and walk you through each step.
 
-Every number in this manual comes from the governing Master Specification (Revision 21) or from the deployed, verified contracts on Base. Wherever this manual describes how something works, it describes what the deployed contracts actually do, because the live contracts are what your tokens interact with.
+Every number in this manual comes from the governing Vinculum Finalis Master Specification or from the deployed, verified contracts on Base. Wherever this manual describes how something works, it describes what the deployed contracts actually do, because the live contracts are what your tokens interact with.
 
 The deployed contracts cannot be changed. If a later version of this manual corrects a description, the contracts themselves will still behave exactly as deployed.
 
@@ -67,7 +67,7 @@ Copy and paste this into your AI along with this manual and the verified contrac
 
 Paste this to set your AI up as a personal Vinculum helper. Many AI tools let you save it as a custom instruction, project, or skill.
 
-> You are my Vinculum Protocol helper. Use the attached Vinculum Protocol User's Manual, Released edition, November 8, 2026, aligned with Master Specification Revision 21, as your reference. Follow these rules:
+> You are my Vinculum Protocol helper. Use the attached Vinculum Protocol User's Manual, Released edition, November 8, 2026, aligned with the Vinculum Finalis Master Specification, as your reference. Follow these rules:
 >
 > 1. **Check addresses before I sign.** Whenever I paste a wallet confirmation screen or a contract address, compare it character by character with the Verified Live Contract Directory in Section 10 of the manual. Also confirm the chain ID is Base 8453. If anything does not match, tell me to reject the transaction.
 > 2. **Compute issuance exactly.** For a lock, use: Output = Verified Gross USD Value x current emission rate x minting ratio x duration multiplier. Use the full gross USD value before the 5% lock fee. Apply the factors in that order and round down. Get the emission rate from the decay table in Section 9.2 using the number of complete 30-day periods since the Base launch time in Section 9.12. Get the minting ratio from Section 9.4 and the duration multiplier from Section 9.3.
@@ -266,7 +266,7 @@ The Forge has no reversal, redemption, or restore path. Burned tokens never rest
 
 ## 9. Complete Numbers and Formulas Sheet
 
-Every value below can be recomputed by you or your AI. Requirement IDs such as VF-COM-017 refer to Master Specification Revision 21.
+Every value below can be recomputed by you or your AI. Requirement IDs such as VF-COM-017 refer to the Vinculum Finalis Master Specification.
 
 ### 9.1 Protocol Tokens and Lifetime Caps on Base
 
@@ -572,7 +572,7 @@ Please read these before you lock anything beyond a Handshake.
 
 ## 13. How the CHONX Rate Clock Works on the Live Contracts
 
-On Base, the deployed Verifier measures the 30-day step-down schedule for both VCLM and CHONX from the Base protocol launch timestamp. CHONX itself stays locked until 10,000,000 lifetime VCLM have been minted on Base. The written text of VF-TOK-008 is updated in Master Specification Revision 22 to match this live behavior.
+On Base, the deployed Verifier measures the 30-day step-down schedule for both VCLM and CHONX from the Base protocol launch timestamp. CHONX itself stays locked until 10,000,000 lifetime VCLM have been minted on Base. The written text of VF-TOK-008 is updated in the current Master Specification to match this live behavior.
 
 Two things are true at once:
 
@@ -605,7 +605,13 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 |---|---|
 | Document | Vinculum Protocol User's Manual, AI-Ready Companion Edition |
 | Edition | Released edition, November 8, 2026 |
-| Governing specification | Vinculum Finalis Master Specification Revision 21, November 1, 2026 (Revision 22 aligns the VF-TOK-008 text with the live CHONX rate clock described in Section 13) |
+| Governing specification | Vinculum Finalis Master Specification |
 | Specification SHA-256 | `c0cab7e43f3f59b5a8f8e61813842dd1e9c653a0b9b91315ec5dd1c9970a9f53` |
 | Companion document | Vinculum Protocol White Paper, Released edition, November 8, 2026 |
 | Address sources | The Base deployment record and the bytecode match record, checked against live chain reads on November 6, 2026 |
+
+## Revision Log
+
+| Date | Change |
+|---|---|
+| December 9, 2026 | Spec references now use the stable document name, with no revision number. Headers, text and the Document Control table now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |
