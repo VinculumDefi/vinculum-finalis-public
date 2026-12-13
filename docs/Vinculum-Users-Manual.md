@@ -106,14 +106,16 @@ We also state the other side plainly so you can weigh it: the Dev Fund receives 
 
 ### 2.3 Fixed Internal Accounting Numbers and Two-Way Market Dynamics
 
-The protocol uses a few internal accounting constants:
+The protocol uses a few fixed accounting numbers. None of them is a price.
 
-- **The $0.10 Reward Reference Value**, written in the code as `REWARD_REFERENCE_CENTS = 10`. Its sole job is to convert fee credits into stake reward issuance. A $1.00 verified lock fee creates a $0.60 Reward-Accounting Credit, and $0.60 divided by $0.10 adds 6 VCLM to that epoch's stake reward pool.
-- **The starting lock schedules** of 10 VCLM per $1.00 and 100 CHONX per $1.00 of Verified Gross USD Value, which step down over time as shown in Section 9.2.
+- **The 10-cent Reward Reference Value**, written in the code as `REWARD_REFERENCE_CENTS = 10`, is permanent. It is an accounting reference number, not a price. Its sole job is to convert fee credits into stake reward issuance. A $1.00 verified lock fee creates a $0.60 Reward-Accounting Credit, and $0.60 divided by $0.10 adds 6 VCLM to that epoch's stake reward pool.
+- **The starting rates** of 10 VCLM per $1.00 and 100 CHONX per $1.00 of Verified Gross USD Value, and **the floors** of 1 VCLM and 10 CHONX per $1.00, are fixed numbers inside a published step-down schedule (Section 9.2). They step down by 1.667% in every complete 30-day period counted from the Base launch, and reach the floors at period 137, about 11.25 years after launch.
 
-These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market. The protocol was permanently bound to fixed internal accounting numbers on purpose, so that the rules treat every participant identically and nobody, including the team, can ever change them later.
+The team's position is plain. The 10-cent reward reference is permanent. The starting rates (10 VCLM and 100 CHONX per $1) and the floors (1 VCLM and 10 CHONX per $1) are fixed numbers inside a published step-down schedule. None of them is a price. You can think what you want, but we are not stating a price.
 
-Because the constants are fixed while outcomes vary by minting ratio, duration, and 30-day period, the lock fee paid per minted VCLM varies widely. At the starting rate, a $100 lock pays a $5 lock fee in every case below:
+These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market, and they do not follow any outside market. The rules are written into the contracts so that they treat every participant identically, and nobody, including the team, can change them later.
+
+Because the starting rates are fixed numbers in the schedule while outcomes vary by minting ratio, duration, and 30-day period, the lock fee paid per minted VCLM varies widely. At the starting rate, a $100 lock pays a $5 lock fee in every case below:
 
 | $100 lock at the starting rate | VCLM minted | Upfront lock fee per minted VCLM |
 |---|---|---|
@@ -286,7 +288,7 @@ Every value below can be recomputed by you or your AI. Requirement IDs such as V
 
 ### 9.2 Emission Rates and Step-Down Schedule
 
-| Output | Starting rate | Permanent floor | Step-down |
+| Output | Starting rate | Floor | Step-down |
 |---|---|---|---|
 | VCLM | 10 VCLM per $1.00 | 1 VCLM per $1.00 | Rate x 0.98333 after each complete 30-day period |
 | CHONX | 100 CHONX per $1.00 | 10 CHONX per $1.00 | Rate x 0.98333 after each complete 30-day period |
@@ -311,7 +313,9 @@ The contract counts n as floor(whole days since the Base launch / 30), using the
 | 136 | 4,080 | 1.016490 | 10.164904 |
 | 137 and later | 4,110 and later | 1.000000 | 10.000000 |
 
-Values are shown truncated to six decimals. The floor is reached at period 137, which is 4,110 days after launch.
+Values are shown truncated to six decimals. The floor is reached at period 137, which is 4,110 days after launch: about 11.25 years, around January 2038 for a clock that started at the Base launch timestamp 1793150013 (October 27, 2026).
+
+**What these rates are.** The starting rates and the floors are fixed numbers inside this published step-down schedule. They are accounting numbers, not prices. They do not follow any outside market and never adjust to one. The 10-cent Reward Reference Value in Section 2.3 is a separate, permanent number; it is used to convert fee credits into stake reward VCLM and is not tied to these rates.
 
 **Both clocks start at launch.** On the live contracts, VCLM and CHONX both count their 30-day periods from the Base launch time. Section 13 explains what that means when CHONX unlocks.
 
@@ -397,7 +401,7 @@ Each verified lock fee records a one-time Reward-Accounting Credit. The credit i
 - Epoch Reward Basis = sum of the credits recorded in that 10-day epoch
 - Epoch Reward VCLM = Epoch Reward Basis / $0.10
 
-The $0.10 Reward Reference Value is a permanent internal constant, not a market price (VF-RAC-005). In plain terms, every $1.00 of verified lock fee adds 6 VCLM to the epoch's reward pool. Section 2.3 explains why this number is fixed. The full Epoch Reward VCLM is newly minted from the Base VCLM lifetime cap and allocated to eligible stakes in proportion to their weight.
+The 10-cent Reward Reference Value is permanent. It is an accounting reference number, not a price (VF-RAC-005). In plain terms, every $1.00 of verified lock fee adds 6 VCLM to the epoch's reward pool. Section 2.3 explains why this number is fixed. The full Epoch Reward VCLM is newly minted from the Base VCLM lifetime cap and allocated to eligible stakes in proportion to their weight.
 
 **Worked example:** a $100.00 lock has a Verified USD Fee Value of $5.00. Its credit is $5.00 x 60% = $3.00, which adds $3.00 / $0.10 = 30 VCLM to the reward for the epoch in which the credit was recorded.
 
@@ -562,7 +566,7 @@ Please read these before you lock anything beyond a Handshake.
 
 - **No early unlock.** Locked principal cannot be released before maturity for any reason. There is no cancellation, penalty exit, or emergency release.
 - **The 5% lock fee is non-refundable.** Once transferred to the Dev Fund, it cannot be sent back, including for a hand-built transaction that the protocol does not recognize.
-- **No promises about protocol tokens.** VCLM, CHONX, and SYNTH carry no promise of any market price, liquidity, exchange listing, redemption right, or financial outcome. Protocol reference values such as $0.10 per VCLM are issuance references, not prices.
+- **No promises about protocol tokens.** VCLM, CHONX, and SYNTH carry no promise of any market price, liquidity, exchange listing, redemption right, or financial outcome. The reference numbers in this Manual, such as the 10-cent Reward Reference Value, are accounting reference numbers, not prices.
 - **95% of the token quantity, not a dollar value.** For ordinary ERC-20 and native locks, maturity sends the recorded 95% principal quantity back to the release wallet. If a rebasing ERC-20's vault balance falls below total owed principal, each open lock of that token receives a pro-rata share (`principal * balance / owedPrincipal`) so no lock is paid from another lock's principal; any positive rebase surplus stays in the vault. Their dollar value at that time depends on the market for that token.
 - **Rewards are newly minted tokens.** Stake rewards and lock issuance are newly minted protocol tokens. No outside assets back them, and more issuance adds to supply.
 - **Issuance can be refused.** If no usable price exists, or the output would exceed the remaining lifetime cap, no VCLM or CHONX is issued. Your principal still releases at maturity.
@@ -606,7 +610,7 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 | Document | Vinculum Protocol User's Manual, AI-Ready Companion Edition |
 | Edition | Released edition, November 8, 2026 |
 | Governing specification | Vinculum Finalis Master Specification |
-| Specification SHA-256 | `c0cab7e43f3f59b5a8f8e61813842dd1e9c653a0b9b91315ec5dd1c9970a9f53` |
+| Specification SHA-256 | `5155dc4f0c52187789334593d39108f37bc732dffc4eab5c2c32790e4b633012` |
 | Companion document | Vinculum Protocol White Paper, Released edition, November 8, 2026 |
 | Address sources | The Base deployment record and the bytecode match record, checked against live chain reads on November 6, 2026 |
 
@@ -614,4 +618,5 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 
 | Date | Change |
 |---|---|
+| December 13, 2026 | Sections 2.3, 9.2, 9.7 and 12 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. The step-down end point (period 137, about 11.25 years) is stated, and the Section 9.2 table heading now reads Floor. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification. No contract, number, fee or duration changed. |
 | December 9, 2026 | Spec references now use the stable document name, with no revision number. Headers, text and the Document Control table now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |

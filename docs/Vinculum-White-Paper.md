@@ -53,7 +53,7 @@ We state the other side plainly as well: the Dev Fund receives the fee when a lo
 
 **Counted milestones, not dates or votes.**
 
-- **VCLM** is available from launch on Base, with a hard cap of 10 billion. Its issuance rate steps down in fixed 30-day periods to a permanent floor.
+- **VCLM** is available from launch on Base, with a hard cap of 10 billion. Its issuance rate steps down in fixed 30-day periods to a fixed floor.
 - **CHONX**, with a hard cap of 100 billion on Base, unlocks permanently once cumulative lifetime VCLM minted on Base reaches 10,000,000. After that, a user creating a new lock chooses VCLM or CHONX. One lock never issues both.
 - **SYNTH**, with a hard cap of 10 million on Base, becomes available through the SYNTH Forge once cumulative lifetime CHONX minted on Base reaches 100,000,000. SYNTH is never issued from a lock.
 
@@ -71,15 +71,17 @@ Treasury Reward Stake is separate from Commitment Vault Locks. It is active from
 
 Holders commit VCLM, and CHONX or SYNTH once they exist on Base, for fixed terms of 30, 60, 90, or 120 days. Longer terms and higher-tier protocol tokens carry higher stake weight. The contract lets a holder queue one future term at a time while a stake is active. The web interface surfaces the extension controls during the final 30 days of an active term, so that staking stays a deliberate choice rather than something left running unattended.
 
-Rewards work without touching the Dev Fund. Every verified lock fee records a one-time Reward-Accounting Credit equal to 60% of the verified USD fee value. Those credits are grouped into fixed 10-day epochs and converted at a permanent internal constant of $0.10 into newly minted VCLM, subject to the remaining VCLM lifetime cap on Base. In plain terms, every $1.00 of verified lock fee adds 6 VCLM to that epoch's reward pool. Newly minted VCLM is allocated in proportion to stake weight to eligible stakes that remain active across the reward epoch and the following 10-day epoch.
+Rewards work without touching the Dev Fund. Every verified lock fee records a one-time Reward-Accounting Credit equal to 60% of the verified USD fee value. Those credits are grouped into fixed 10-day epochs and converted at the permanent 10-cent Reward Reference Value, an accounting reference number and not a price, into newly minted VCLM, subject to the remaining VCLM lifetime cap on Base. In plain terms, every $1.00 of verified lock fee adds 6 VCLM to that epoch's reward pool. Newly minted VCLM is allocated in proportion to stake weight to eligible stakes that remain active across the reward epoch and the following 10-day epoch.
 
 Reward-Accounting Credits are pure on-chain accounting numbers. They are never a deposit, a pool, or a claim on Dev Fund assets, and no outside assets back stake rewards. When remaining VCLM capacity on Base reaches zero, new stakes and extensions permanently close, existing staked tokens become withdrawable, and any already-recorded claimable VCLM stays available.
 
 ## 6. Fixed Internal Accounting Numbers and Two-Way Market Dynamics
 
-The $0.10 reward constant and the starting lock schedules of 10 VCLM and 100 CHONX per $1.00 are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market. The protocol was permanently bound to fixed internal accounting numbers on purpose, so the rules treat every participant identically and nobody, including the team, can ever change them later.
+The team's position is plain. The 10-cent reward reference is permanent. The starting rates (10 VCLM and 100 CHONX per $1) and the floors (1 VCLM and 10 CHONX per $1) are fixed numbers inside a published step-down schedule. None of them is a price. You can think what you want, but we are not stating a price.
 
-Because the constants are fixed while outcomes vary, the upfront lock fee per minted VCLM varies widely by minting ratio, duration, and 30-day period. At the starting rate, a $100 lock of any other accepted token pays a $5 lock fee and mints 1,000 VCLM for 7 days, up to 8,000 VCLM for 10 years, or 12,000 VCLM for a 10-year lock of USDC on Base. In every case the user also time-locks the 95% principal for the chosen term.
+These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market, and they do not follow any outside market. The rules are written into the contracts so that they treat every participant identically, and nobody, including the team, can change them later.
+
+Because the starting rate is a fixed number in the schedule while outcomes vary, the upfront lock fee per minted VCLM varies widely by minting ratio, duration, and 30-day period. At the starting rate, a $100 lock of any other accepted token pays a $5 lock fee and mints 1,000 VCLM for 7 days, up to 8,000 VCLM for 10 years, or 12,000 VCLM for a 10-year lock of USDC on Base. In every case the user also time-locks the 95% principal for the chosen term.
 
 If external liquidity pools or markets ever form, that creates genuinely interesting two-way dynamics:
 
@@ -123,4 +125,5 @@ Vinculum Finalis is a set of fixed mechanical contracts and counted milestones. 
 
 | Date | Change |
 |---|---|
+| December 13, 2026 | Sections 4, 5 and 6 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. No contract, number, fee or duration changed. |
 | December 9, 2026 | Spec references now use the stable document name, with no revision number. The header and Section 4 now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |
