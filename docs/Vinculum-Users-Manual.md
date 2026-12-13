@@ -59,7 +59,7 @@ Copy and paste this into your AI along with this manual and the verified contrac
 - **How the protocol collects fees.** Every Commitment Vault Lock pays a uniform 5% lock fee. That fee is paid in the same token you lock, and it is sent directly, in the same transaction, to the fixed Dev Fund address on Base. The fee is never swapped, converted, bridged, or split. The other 95% of your tokens stays isolated in the immutable lock contract on Base until your maturity time. Nobody can move it in the meantime, and at maturity it can be released solely to the release wallet you set when you created the lock.
 - **Staking has no protocol fee.** Opening a stake, queuing an extension, claiming VCLM, and withdrawing all carry zero protocol fee, forever. You pay normal network gas and nothing else.
 - **No Contract Owner, Upgrade, or Rule-Change Key.** After the Base deployment ceremony, configuration was finalized and the deployer role was cleared to the zero address. There is no owner, no governance, no pause, no upgrade, no proxy, and no rescue function. Locked tokens are never lent out, pooled for lending, or rehypothecated.
-- **What the 5% lock fee is.** The 5% lock fee is upfront protocol fee revenue, paid outright to the fixed Dev Fund address on Base with no trust, earmark, reserve, or obligation attached. Users hold no claim on Dev Fund assets (Section 9.7).
+- **What the 5% lock fee is.** The 5% lock fee is 5% of the amount locked, taken at lock and not returned, and paid outright to the fixed Dev Fund address on Base with no trust, earmark, reserve, or obligation attached. Users hold no claim on Dev Fund assets (Section 9.7).
 - **What the team pays for.** As a plain practical fact, the team pays the ongoing network gas for posting prices on Base and the app and infrastructure hosting costs.
 - **The whole picture in one place.** Section 2 explains, in full, where the protocol's money comes from, why locked tokens sit untouched instead of being lent out, and why the internal accounting numbers are fixed forever.
 
@@ -90,7 +90,7 @@ Many DeFi protocols take deposited tokens and lend them to third-party borrowers
 
 Vinculum recognizes **time commitment itself**, rather than third-party lending exposure.
 
-### 2.2 Why the 5% Lock Fee Is the Single, Open Revenue Point
+### 2.2 Why the 5% Lock Fee Is the Single, Open Fee the Protocol Collects
 
 Consider everything the protocol does not do:
 
@@ -100,7 +100,7 @@ Consider everything the protocol does not do:
 
 Stakes do not keep renewing on their own. If you let a term end without queuing your next extension, that stake stops participating at the end of its term until you come back and open a new stake.
 
-With all of that in place, the upfront 5% Commitment Vault Lock fee, sent in the locked token to the fixed Dev Fund on Base, is the single, transparent point where the protocol collects revenue. The 5% lock fee is upfront protocol fee revenue, paid outright to the fixed Dev Fund address on Base with no trust, earmark, reserve, or obligation attached. You can see it in every lock transaction: the Lock contract emits a `FeeRouted` event naming the Dev Fund and the exact fee amount, and the Dev Fund address can be read from the Lock contract's `devFund()` at any time. Separately, as a plain practical fact, the team pays the ongoing price-posting gas and the app and infrastructure hosting costs.
+With all of that in place, the upfront 5% Commitment Vault Lock fee, sent in the locked token to the fixed Dev Fund on Base, is the single, transparent fee the protocol collects. The 5% lock fee is 5% of the amount locked, taken at lock and not returned, and paid outright to the fixed Dev Fund address on Base with no trust, earmark, reserve, or obligation attached. You can see it in every lock transaction: the Lock contract emits a `FeeRouted` event naming the Dev Fund and the exact fee amount, and the Dev Fund address can be read from the Lock contract's `devFund()` at any time. Separately, as a plain practical fact, the team pays the ongoing price-posting gas and the app and infrastructure hosting costs.
 
 We also state the other side plainly so you can weigh it: the Dev Fund receives the fee when a lock is created, whether or not VCLM ever trades at any price on any market.
 
@@ -604,6 +604,7 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 
 | Date | Change |
 |---|---|
+| December 13, 2026 (third change) | The banned fee term is removed. Prompt A and Section 2.2 now say the 5% lock fee is 5% of the amount locked, taken at lock and not returned, and paid outright to the fixed Dev Fund address on Base. Section 2.2 is renamed "Why the 5% Lock Fee Is the Single, Open Fee the Protocol Collects", and the fee is described as the single, transparent fee the protocol collects. No contract, number, fee or duration changed. |
 | December 13, 2026 (second change) | Section 2.3 is renamed "Fixed Internal Accounting Numbers". The table that showed dollars of lock fee per minted VCLM is removed, and the following paragraphs about outside markets are removed. The lock fee is stated as 5% of the amount locked, taken at lock and not returned. The permanent floor is explained: once the schedule reaches it at period 137, the rate never changes again for the rest of the life of the protocol (base rate 1 VCLM, or 10 CHONX, per $1 of verified value, before the minting ratio and duration multiplier); the Section 9.2 table heading reads Permanent floor again. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification (261121aa). No contract, number, fee or duration changed. |
 | December 13, 2026 | Sections 2.3, 9.2, 9.7 and 12 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. The step-down end point (period 137, about 11.25 years) is stated. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification. No contract, number, fee or duration changed. |
 | December 9, 2026 | Spec references now use the stable document name, with no revision number. Headers, text and the Document Control table now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |
