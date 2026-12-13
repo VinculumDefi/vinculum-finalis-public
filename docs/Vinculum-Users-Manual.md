@@ -104,7 +104,7 @@ With all of that in place, the upfront 5% Commitment Vault Lock fee, sent in the
 
 We also state the other side plainly so you can weigh it: the Dev Fund receives the fee when a lock is created, whether or not VCLM ever trades at any price on any market.
 
-### 2.3 Fixed Internal Accounting Numbers and Two-Way Market Dynamics
+### 2.3 Fixed Internal Accounting Numbers
 
 The protocol uses a few fixed accounting numbers. None of them is a price.
 
@@ -115,23 +115,9 @@ The team's position is plain. The 10-cent reward reference is permanent. The sta
 
 These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market, and they do not follow any outside market. The rules are written into the contracts so that they treat every participant identically, and nobody, including the team, can change them later.
 
-Because the starting rates are fixed numbers in the schedule while outcomes vary by minting ratio, duration, and 30-day period, the lock fee paid per minted VCLM varies widely. At the starting rate, a $100 lock pays a $5 lock fee in every case below:
+The lock fee is always 5% of the amount you lock. It is taken at lock and is not returned. That 5% is the same on every chain, for every duration and for every token, and the amount of VCLM or CHONX a lock creates never changes it.
 
-| $100 lock at the starting rate | VCLM minted | Upfront lock fee per minted VCLM |
-|---|---|---|
-| Every other accepted token, 7 days | 1,000 | $0.005 |
-| Every other accepted token, 1 year | 2,500 | $0.002 |
-| Every other accepted token, 10 years | 8,000 | $0.000625 |
-| USDC on Base, 10 years | 12,000 | about $0.000417 |
-
-In every row, the user also time-locks the 95% principal for the chosen term, so the upfront lock fee per minted VCLM is never the whole commitment.
-
-If external liquidity pools or markets ever form for VCLM, these fixed numbers create genuinely interesting two-way dynamics:
-
-- **If an outside market price ever sits above the upfront lock fee per minted VCLM, even after weighing the chosen time-lock commitment of the 95% principal,** participants may prefer locking approved tokens through the protocol over buying VCLM on the open market. That would encourage new locks and expand supply.
-- **If an outside market price ever sits below the upfront lock fee per minted VCLM, once the time-lock commitment is weighed in as well,** participants may prefer acquiring VCLM directly on the open market rather than paying a 5% lock fee. That would slow new lock issuance, while people stake those tokens with zero staking fee or burn them in the voluntary SYNTH Forge at 1,000 VCLM plus 10,000 CHONX for 1 SYNTH.
-
-We make zero promises about market price or liquidity, and nobody knows in advance how participants will react as these moving parts interact in both directions. Watching how communities work through that interplay is part of what makes the design genuinely dynamic and fun to observe.
+No outside market changes issuance, supply, thresholds or lock rules. Whether or not a market for VCLM or CHONX ever forms, the contracts behave exactly the same.
 
 ## 3. Quick Facts at a Glance
 
@@ -288,7 +274,7 @@ Every value below can be recomputed by you or your AI. Requirement IDs such as V
 
 ### 9.2 Emission Rates and Step-Down Schedule
 
-| Output | Starting rate | Floor | Step-down |
+| Output | Starting rate | Permanent floor | Step-down |
 |---|---|---|---|
 | VCLM | 10 VCLM per $1.00 | 1 VCLM per $1.00 | Rate x 0.98333 after each complete 30-day period |
 | CHONX | 100 CHONX per $1.00 | 10 CHONX per $1.00 | Rate x 0.98333 after each complete 30-day period |
@@ -313,7 +299,7 @@ The contract counts n as floor(whole days since the Base launch / 30), using the
 | 136 | 4,080 | 1.016490 | 10.164904 |
 | 137 and later | 4,110 and later | 1.000000 | 10.000000 |
 
-Values are shown truncated to six decimals. The floor is reached at period 137, which is 4,110 days after launch: about 11.25 years, around January 2038 for a clock that started at the Base launch timestamp 1793150013 (October 27, 2026).
+Values are shown truncated to six decimals. The floor is reached at period 137, which is 4,110 days after launch: about 11.25 years, around January 2038 for a clock that started at the Base launch timestamp 1793150013 (October 27, 2026). Once the schedule reaches the permanent floor at period 137, the rate never changes again for the rest of the life of the protocol. From then on, the contract mints at the base rate of 1 VCLM for every $1 of verified value of the tokens a user locks, and 10 CHONX for CHONX, before the token's minting ratio and the duration multiplier are applied. The floor is a mint rate, not a price.
 
 **What these rates are.** The starting rates and the floors are fixed numbers inside this published step-down schedule. They are accounting numbers, not prices. They do not follow any outside market and never adjust to one. The 10-cent Reward Reference Value in Section 2.3 is a separate, permanent number; it is used to convert fee credits into stake reward VCLM and is not tied to these rates.
 
@@ -618,5 +604,6 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 
 | Date | Change |
 |---|---|
-| December 13, 2026 | Sections 2.3, 9.2, 9.7 and 12 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. The step-down end point (period 137, about 11.25 years) is stated, and the Section 9.2 table heading now reads Floor. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification. No contract, number, fee or duration changed. |
+| December 13, 2026 (second change) | Section 2.3 is renamed "Fixed Internal Accounting Numbers". The table that showed dollars of lock fee per minted VCLM is removed, and the following paragraphs about outside markets are removed. The lock fee is stated as 5% of the amount locked, taken at lock and not returned. The permanent floor is explained: once the schedule reaches it at period 137, the rate never changes again for the rest of the life of the protocol (base rate 1 VCLM, or 10 CHONX, per $1 of verified value, before the minting ratio and duration multiplier); the Section 9.2 table heading reads Permanent floor again. No contract, number, fee or duration changed. |
+| December 13, 2026 | Sections 2.3, 9.2, 9.7 and 12 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. The step-down end point (period 137, about 11.25 years) is stated. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification. No contract, number, fee or duration changed. |
 | December 9, 2026 | Spec references now use the stable document name, with no revision number. Headers, text and the Document Control table now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |

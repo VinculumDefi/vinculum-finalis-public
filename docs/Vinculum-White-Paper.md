@@ -53,7 +53,7 @@ We state the other side plainly as well: the Dev Fund receives the fee when a lo
 
 **Counted milestones, not dates or votes.**
 
-- **VCLM** is available from launch on Base, with a hard cap of 10 billion. Its issuance rate steps down in fixed 30-day periods to a fixed floor.
+- **VCLM** is available from launch on Base, with a hard cap of 10 billion. Its issuance rate steps down in fixed 30-day periods to a permanent floor. Once the schedule reaches the permanent floor at period 137, the rate never changes again for the rest of the life of the protocol. From then on, the contract mints at the base rate of 1 VCLM for every $1 of verified value of the tokens a user locks, and 10 CHONX for CHONX, before the token's minting ratio and the duration multiplier are applied. The floor is a mint rate, not a price.
 - **CHONX**, with a hard cap of 100 billion on Base, unlocks permanently once cumulative lifetime VCLM minted on Base reaches 10,000,000. After that, a user creating a new lock chooses VCLM or CHONX. One lock never issues both.
 - **SYNTH**, with a hard cap of 10 million on Base, becomes available through the SYNTH Forge once cumulative lifetime CHONX minted on Base reaches 100,000,000. SYNTH is never issued from a lock.
 
@@ -75,20 +75,15 @@ Rewards work without touching the Dev Fund. Every verified lock fee records a on
 
 Reward-Accounting Credits are pure on-chain accounting numbers. They are never a deposit, a pool, or a claim on Dev Fund assets, and no outside assets back stake rewards. When remaining VCLM capacity on Base reaches zero, new stakes and extensions permanently close, existing staked tokens become withdrawable, and any already-recorded claimable VCLM stays available.
 
-## 6. Fixed Internal Accounting Numbers and Two-Way Market Dynamics
+## 6. Fixed Internal Accounting Numbers
 
 The team's position is plain. The 10-cent reward reference is permanent. The starting rates (10 VCLM and 100 CHONX per $1) and the floors (1 VCLM and 10 CHONX per $1) are fixed numbers inside a published step-down schedule. None of them is a price. You can think what you want, but we are not stating a price.
 
 These numbers are never claims about, or anchors for, what VCLM or CHONX should trade for on any outside market, and they do not follow any outside market. The rules are written into the contracts so that they treat every participant identically, and nobody, including the team, can change them later.
 
-Because the starting rate is a fixed number in the schedule while outcomes vary, the upfront lock fee per minted VCLM varies widely by minting ratio, duration, and 30-day period. At the starting rate, a $100 lock of any other accepted token pays a $5 lock fee and mints 1,000 VCLM for 7 days, up to 8,000 VCLM for 10 years, or 12,000 VCLM for a 10-year lock of USDC on Base. In every case the user also time-locks the 95% principal for the chosen term.
+The lock fee is always 5% of the amount locked. It is taken at lock and is not returned. That 5% is the same on every chain, for every duration and for every token, and the amount of VCLM or CHONX a lock creates never changes it.
 
-If external liquidity pools or markets ever form, that creates genuinely interesting two-way dynamics:
-
-- **If an outside market price ever sits above the upfront lock fee per minted VCLM, even after weighing the chosen time-lock commitment of the 95% principal,** participants may prefer locking approved tokens through the protocol over buying VCLM on the open market, which would encourage new locks and expand supply.
-- **If an outside market price ever sits below the upfront lock fee per minted VCLM, once the time-lock commitment is weighed in as well,** participants may prefer acquiring VCLM on the open market rather than paying a 5% lock fee, which would slow new lock issuance while people stake those tokens with zero staking fee or burn them in the voluntary SYNTH Forge.
-
-We make zero promises about market price or liquidity, and nobody knows in advance how participants will react as these moving parts interact in both directions. Watching how communities work through that interplay is part of what makes the design genuinely dynamic and fun to observe.
+No outside market changes issuance, supply, thresholds or lock rules. Whether or not a market for VCLM or CHONX ever forms, the contracts behave exactly the same.
 
 ## 7. A Standalone Deployment on Base
 
@@ -125,5 +120,6 @@ Vinculum Finalis is a set of fixed mechanical contracts and counted milestones. 
 
 | Date | Change |
 |---|---|
+| December 13, 2026 (second change) | Section 6 is renamed "Fixed Internal Accounting Numbers". The paragraphs that described the lock fee as dollars per minted VCLM and discussed outside markets are removed. The lock fee is stated as 5% of the amount locked, taken at lock and not returned. The permanent floor is explained: once the schedule reaches it at period 137, the rate never changes again for the rest of the life of the protocol (base rate 1 VCLM, or 10 CHONX, per $1 of verified value, before the minting ratio and duration multiplier). No contract, number, fee or duration changed. |
 | December 13, 2026 | Sections 4, 5 and 6 now state the team's position on the reference numbers and rates: the 10-cent reward reference is permanent; the starting rates and floors are fixed numbers inside a published step-down schedule; none of them is a price. No contract, number, fee or duration changed. |
 | December 9, 2026 | Spec references now use the stable document name, with no revision number. The header and Section 4 now refer to the Vinculum Finalis Master Specification by name only. No other content changed. |
