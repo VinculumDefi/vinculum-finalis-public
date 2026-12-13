@@ -596,7 +596,7 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 | Document | Vinculum Protocol User's Manual, AI-Ready Companion Edition |
 | Edition | Released edition, November 8, 2026 |
 | Governing specification | Vinculum Finalis Master Specification |
-| Specification SHA-256 | `5155dc4f0c52187789334593d39108f37bc732dffc4eab5c2c32790e4b633012` |
+| Specification SHA-256 | `261121aa881977472579935042a5441d2d818927e2baa7f51346d1b6bb6a5ebf` |
 | Companion document | Vinculum Protocol White Paper, Released edition, November 8, 2026 |
 | Address sources | The Base deployment record and the bytecode match record, checked against live chain reads on November 6, 2026 |
 
