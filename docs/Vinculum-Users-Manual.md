@@ -596,7 +596,7 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 | Document | Vinculum Protocol User's Manual, AI-Ready Companion Edition |
 | Edition | Released edition, November 8, 2026 |
 | Governing specification | Vinculum Finalis Master Specification |
-| Specification SHA-256 | `261121aa881977472579935042a5441d2d818927e2baa7f51346d1b6bb6a5ebf` |
+| Specification SHA-256 | `34e8a2054bd58ac5f984c5821620256c4b92abbc71b1c5f8c05c0e49646ec9c0` |
 | Companion document | Vinculum Protocol White Paper, Released edition, November 8, 2026 |
 | Address sources | The Base deployment record and the bytecode match record, checked against live chain reads on November 6, 2026 |
 
@@ -604,6 +604,7 @@ Your AI can confirm this directly: in the Verifier source, `_computeEmissionRate
 
 | Date | Change |
 |---|---|
+| December 16, 2026 (second change) | The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification (34e8a205), Revision 25. No other content changed. No contract, number, fee or duration changed. |
 | December 16, 2026 | Removed the statements that the lock fee is never swapped, converted, bridged or split, and that 100% of the fee goes to the Dev Fund with no swap, conversion, bridge or split. The fee is still described as sent at lock, in the same transaction, in the same token, to the fixed Dev Fund address on Base. No contract, number, fee or duration changed. |
 | December 13, 2026 (third change) | The banned fee term is removed. Prompt A and Section 2.2 now say the 5% lock fee is 5% of the amount locked, taken at lock and not returned, and paid outright to the fixed Dev Fund address on Base. Section 2.2 is renamed "Why the 5% Lock Fee Is the Single, Open Fee the Protocol Collects", and the fee is described as the single, transparent fee the protocol collects. No contract, number, fee or duration changed. |
 | December 13, 2026 (second change) | Section 2.3 is renamed "Fixed Internal Accounting Numbers". The table that showed dollars of lock fee per minted VCLM is removed, and the following paragraphs about outside markets are removed. The lock fee is stated as 5% of the amount locked, taken at lock and not returned. The permanent floor is explained: once the schedule reaches it at period 137, the rate never changes again for the rest of the life of the protocol (base rate 1 VCLM, or 10 CHONX, per $1 of verified value, before the minting ratio and duration multiplier); the Section 9.2 table heading reads Permanent floor again. The Specification SHA-256 row now shows the current Vinculum Finalis Master Specification (261121aa). No contract, number, fee or duration changed. |
